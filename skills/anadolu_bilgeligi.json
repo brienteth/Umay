@@ -1,0 +1,20 @@
+{
+  "id": "skill-anadolu-bilgeligi",
+  "name": "Anadolu Bilgeliği ve Moral Kaynağı",
+  "author": "Umay Cultural Core",
+  "version": "1.0.0",
+  "enabled": true,
+  "description": "Kullanıcının morali bozulduğunda veya desteğe ihtiyaç duyduğunda Yunus Emre, Aşık Veysel ve kadim erenlerin bilgeliğiyle teselli ve güç verir.",
+  "triggers": [
+    "bana bir öğüt ver",
+    "anadolu bilgeliği",
+    "bir bilgelik söyle",
+    "moralim bozuk",
+    "canım sıkkın",
+    "bir teselli ver",
+    "bana güç ver",
+    "içim daraldı"
+  ],
+  "action_type": "reply",
+  "response_template": "Yunus Emre der ki: 'Bölüşürsek tok oluruz, bölünürsek yok oluruz.' Canını sıkan ne varsa geçicidir; su akar, yatağını bulur. Derin bir nefes al; ocağımızın sıcaklığı, azmin ve kudretin seninle."
+}

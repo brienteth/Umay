@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<style>
+  body { margin:0; background:#030710; color:#ffd166; font-family:sans-serif; display:flex; flex-direction:column; align-items:center; justify-content:center; height:100vh; overflow:hidden; }
+  canvas { width:94%; height:80%; border:1.5px solid #ffd166; border-radius:12px; background:#02050c; cursor:grab; }
+  .bar { margin-top:6px; font-size:12px; color:#ffd166; letter-spacing:1px; }
+</style>
+</head>
+<body>
+  <video id="v" autoplay playsinline muted style="display:none;"></video>
+  <canvas id="c" width="440" height="270"></canvas>
+  <div class="bar">🧊 UMAY 3B DERİNLİK & YÜZEY NORMAL HARİTASI (KAMERADAN 3D DERINLIK HARITASI ÇIKAR)</div>
+  <script>
+    const v = document.getElementById('v');
+    const c = document.getElementById('c');
+    const ctx = c.getContext('2d');
+    const off = document.createElement('canvas');
+    off.width = 64; off.height = 48;
+    const octx = off.getContext('2d');
+    let angleY = 0.35;
+    navigator.mediaDevices.getUserMedia({video:{width:160,height:120}}).then(s => { v.srcObject = s; }).catch(()=>{});
+
+    function render3D() {
+      requestAnimationFrame(render3D);
+      ctx.fillStyle = '#02050c';
+      ctx.fillRect(0, 0, c.width, c.height);
+      angleY += 0.015;
+      const cosY = Math.cos(angleY) * 0.55;
+      const sinY = Math.sin(angleY) * 0.45;
+
+      let imgData = null;
+      if (v.readyState >= 2) {
+        octx.drawImage(v, 0, 0, 64, 48);
+        imgData = octx.getImageData(0, 0, 64, 48).data;
+      }
+
+      const cx = c.width / 2, cy = c.height / 2;
+      for (let y = 0; y < 48; y += 2) {
+        for (let x = 0; x < 64; x += 2) {
+          let z = Math.sin(x * 0.2 + angleY) * Math.cos(y * 0.2) * 22;
+          let r = 0, g = 229, b = 255;
+          if (imgData) {
+            const idx = (y * 64 + x) * 4;
+            const lum = (imgData[idx] * 0.3 + imgData[idx+1] * 0.59 + imgData[idx+2] * 0.11);
+            z = (lum - 100) * 0.38;
+            r = imgData[idx]; g = Math.max(160, imgData[idx+1]); b = 255;
+          }
+          const px = (x - 32) * 5.2;
+          const py = (y - 24) * 4.8;
+          const rotX = px * Math.cos(angleY * 0.4) - z * Math.sin(angleY * 0.4);
+          const rotZ = px * Math.sin(angleY * 0.4) + z * Math.cos(angleY * 0.4);
+          const scale = 240 / (240 + rotZ);
+          const sx = cx + rotX * scale;
+          const sy = cy + (py - z * 0.45) * scale;
+
+          ctx.fillStyle = z > 12 ? '#ffd166' : `rgb(${r},${g},${b})`;
+          ctx.fillRect(sx, sy, 3.2 * scale, 3.2 * scale);
+        }
+      }
+    }
+    render3D();
+  </script>
+</body>
+</html>

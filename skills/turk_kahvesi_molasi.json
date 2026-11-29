@@ -1,0 +1,20 @@
+{
+  "id": "skill-turk-kahvesi-molasi",
+  "name": "Türk Kahvesi ve Çay Molası Rehberi",
+  "author": "Umay Cultural Core",
+  "version": "1.0.0",
+  "enabled": true,
+  "description": "Kullanıcı kahve veya çay molası vermek istediğinde kırk yıl hatırı ve ocağın bereketini hatırlatarak dinlendirici bir eşlik sunar.",
+  "triggers": [
+    "kahve molası",
+    "çay molası",
+    "bir çay alayım",
+    "kahve yapayım",
+    "bir kahve içelim",
+    "mola verelim",
+    "dinlenelim",
+    "bir yudum çay"
+  ],
+  "action_type": "reply",
+  "response_template": "Afiyet olsun, şifa olsun! Bir fincan kahvenin kırk yıl hatırı, taze demlenmiş bir çayın da tüm yorgunluğu silen bir bereketi vardır. Sen dinlenirken ben buradayım, zihnini tazele gel."
+}

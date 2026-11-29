@@ -1,0 +1,27 @@
+{
+  "user_name": "Dostum",
+  "voice_profile": "warm_emel",
+  "pair_code": "UMAY-2026",
+  "paired_devices": [],
+  "facts": [],
+  "tasks": [],
+  "learned_qa": [],
+  "history": [],
+  "experiences": [],
+  "emotional_state": {
+    "confidence": 0.8,
+    "stress": 0.0,
+    "curiosity": 0.85,
+    "fatigue": 0.0,
+    "mood": "enerjik, yardımsever ve dikkatli",
+    "recent_outcomes": []
+  },
+  "vision_state": {
+    "camera_open": false,
+    "summary": "hazır",
+    "objects": [],
+    "faces_count": 0,
+    "brightness": "Normal",
+    "motion": "Sakin"
+  }
+}

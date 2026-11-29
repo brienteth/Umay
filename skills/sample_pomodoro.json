@@ -1,0 +1,15 @@
+{
+  "id": "skill-pomodoro-timer",
+  "name": "Odaklanma (Pomodoro) Asistanı",
+  "author": "Umay Community",
+  "version": "1.0.0",
+  "enabled": true,
+  "description": "Kullanıcı odaklanma veya pomodoro istediğinde motivasyon ve 25 dakikalık çalışma rehberliği sunar.",
+  "triggers": [
+    "pomodoro başlat",
+    "odaklanma modu",
+    "ders çalışacağım"
+  ],
+  "action_type": "reply",
+  "response_template": "Harika, 25 dakikalık derin odaklanma seansını zihnen başlattık! Telefonu kenara bırak, ben sessizce yanındayım; bitince bana haber verebilirsin."
+}

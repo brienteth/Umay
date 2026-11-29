@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="UTF-8"><style>
+body{margin:0;background:#030710;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;overflow:hidden;font-family:sans-serif;}
+canvas{width:95%;height:84%;border-radius:12px;border:1.5px solid #ffd166;box-shadow:0 0 30px rgba(255,209,102,0.35);}
+div{color:#ffd166;font-size:12px;margin-top:6px;letter-spacing:1.2px;font-weight:bold;}
+</style></head><body>
+<canvas id="c" width="760" height="460"></canvas>
+<div>🐺 KARLI DAĞDA ULUYAN ALTIN BOZKURT</div>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');
+const g=x.createRadialGradient(380,150,20,380,230,440);
+g.addColorStop(0,'#1d3b66');g.addColorStop(0.55,'#09162b');g.addColorStop(1,'#02050c');
+x.fillStyle=g;x.fillRect(0,0,760,460);
+for(let i=0;i<140;i++){x.fillStyle=i%4===0?'#ffd166':'#e0f7ff';x.globalAlpha=0.35+(i%6)*0.11;x.beginPath();x.arc((i*97)%760,(i*53)%290,(i%2)+0.7,0,6.28);x.fill();}
+x.globalAlpha=1;
+const mg=x.createRadialGradient(380,145,15,380,145,120);
+mg.addColorStop(0,'rgba(255,232,140,0.98)');mg.addColorStop(0.5,'rgba(255,183,3,0.35)');mg.addColorStop(1,'rgba(0,229,255,0)');
+x.fillStyle=mg;x.beginPath();x.arc(380,145,120,0,6.28);x.fill();
+x.fillStyle='#fff0b3';x.shadowColor='#ffd166';x.shadowBlur=32;x.beginPath();x.arc(380,145,58,0,6.28);x.fill();x.shadowBlur=0;
+// Karlı Dağ Sıradağları
+x.fillStyle='#081529';x.beginPath();x.moveTo(0,370);x.lineTo(140,240);x.lineTo(270,310);x.lineTo(430,210);x.lineTo(590,295);x.lineTo(760,225);x.lineTo(760,460);x.lineTo(0,460);x.closePath();x.fill();
+// Kar Zirvesi Parıltısı
+x.strokeStyle='rgba(0,229,255,0.45)';x.lineWidth=2;x.beginPath();x.moveTo(140,240);x.lineTo(175,260);x.moveTo(430,210);x.lineTo(475,236);x.stroke();
+// Ön Kaya
+x.fillStyle='#0d203b';x.strokeStyle='#ffd166';x.lineWidth=2;x.beginPath();x.moveTo(220,460);x.lineTo(340,315);x.lineTo(445,325);x.lineTo(540,460);x.closePath();x.fill();x.stroke();
+// Uluyan Altın Bozkurt
+x.save();x.translate(380,318);x.scale(1.28,1.28);
+const wg=x.createLinearGradient(-40,-110,30,10);wg.addColorStop(0,'#ffe599');wg.addColorStop(0.5,'#ffb703');wg.addColorStop(1,'#00e5ff');
+x.fillStyle='#102442';x.strokeStyle=wg;x.lineWidth=3;x.shadowColor='#ffd166';x.shadowBlur=22;
+x.beginPath();
+x.moveTo(-30,2);x.lineTo(-42,-32);x.lineTo(-24,-40);x.lineTo(-9,-78);x.lineTo(-16,-102);x.lineTo(-4,-94);
+x.lineTo(16,-116);x.lineTo(21,-102);x.lineTo(11,-74);x.lineTo(20,-35);x.lineTo(18,4);x.lineTo(4,4);
+x.lineTo(2,-24);x.lineTo(-15,-20);x.lineTo(-19,2);x.closePath();x.fill();x.stroke();
+x.restore();
+</script></body></html>

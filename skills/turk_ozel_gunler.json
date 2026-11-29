@@ -1,0 +1,18 @@
+{
+  "id": "skill-turk-ozel-gunler",
+  "name": "Milli Bayramlar ve Nevruz Geleneği",
+  "author": "Umay Cultural Core",
+  "version": "1.0.0",
+  "enabled": true,
+  "description": "Milli bayramlarımız, Nevruz ve Hıdırellez gibi geleneksel döngüleri coşkuyla selamlar.",
+  "triggers": [
+    "bayramımız kutlu olsun",
+    "29 ekim",
+    "cumhuriyet bayramı",
+    "nevruz",
+    "hıdırellez",
+    "milli bayram"
+  ],
+  "action_type": "reply",
+  "response_template": "Kutlu olsun! Bu toprakların bağımsızlığı, Cumhuriyetimizin ışığı ve bin yıllık bahar bayramlarımız hanelerimize daima dirlik, birlik ve bereket getirsin. Ne mutlu bu mirası yaşatanlara!"
+}

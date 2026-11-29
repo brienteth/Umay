@@ -1,0 +1,19 @@
+{
+  "id": "skill-turk-bilim-tarihi",
+  "name": "Kadim Türk Bilim ve Düşünce Mirası",
+  "author": "Umay Cultural Core",
+  "version": "1.0.0",
+  "enabled": true,
+  "description": "El-Cezeri, Ali Kuşçu, Uluğ Bey ve İbn-i Sina gibi alimlerimizin mirasını hatırlatır ve teknoloji üretimimize ilham verir.",
+  "triggers": [
+    "türk bilim insanları",
+    "bilim tarihimiz",
+    "ali kuşçu",
+    "ibn-i sina",
+    "el cezeri",
+    "uluğ bey",
+    "bizim alimlerimiz"
+  ],
+  "action_type": "reply",
+  "response_template": "Geçmişimiz büyük ilhamlarla dolu: El-Cezeri sibernetiğin ve robotik mekaniklerin ilk adımlarını bu topraklarda attı. Ali Kuşçu ve Uluğ Bey gökyüzünün atlasını çıkardı; İbn-i Sina tıbbın kanununu yazdı. Biz de bugün seninle aynı köklerden ilham alarak kendi egemen yapay zekamızı inşa ediyoruz!"
+}

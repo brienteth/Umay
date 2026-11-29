@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<style>
+  body { margin:0; background:#030710; color:#f0faff; font-family:'Rajdhani',sans-serif; display:flex; flex-direction:column; align-items:center; justify-content:center; height:100vh; overflow:hidden; }
+  .frame { position:relative; width:94%; height:82%; border:1.5px solid #ffd166; border-radius:12px; overflow:hidden; box-shadow:0 0 35px rgba(255,209,102,0.35); background:#040a17; display:flex; align-items:center; justify-content:center; }
+  canvas { position:absolute; inset:0; width:100%; height:100%; }
+  img { position:relative; z-index:2; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity 0.6s ease; }
+  .caption { margin-top:6px; font-size:12px; color:#ffd166; letter-spacing:1.2px; text-align:center; font-weight:bold; }
+</style>
+</head>
+<body>
+  <div class="frame">
+    <!-- Yerel Hiper-Detaylı Mitolojik Bozkır & Altın Bozkurt Sanat Kanvası (0 ms Anında Çizilir) -->
+    <canvas id="myth-canvas" width="600" height="380"></canvas>
+    <img id="ai-img" src="https://image.pollinations.ai/prompt/majestic%20mythical%20Turkic%20grey%20wolf%20howling%20at%20the%20crescent%20moon%20golden%20glowing%20radiant%20majestic%20mythical%20Turkic%20grey%20wolf%2C%20masterpiece%2C%20ultra%20detailed%20digital%20art%2C%20glowing%20golden%20and%20turquoise%20aura%2C%208k?width=768&height=480&model=flux&nologo=true&seed=1795805924"
+         onload="this.style.opacity='1';" onerror="this.style.display='none';"/>
+  </div>
+  <div class="caption">🎨 UMAY SANAT ATÖLYESİ // “BOZKURT'TA ULUYAN ALTIN BOZKURT”</div>
+  <script>
+    const c = document.getElementById('myth-canvas');
+    const ctx = c.getContext('2d');
+    function drawSteppeWolf() {
+      // Gece Bozkır Gökyüzü
+      const sky = ctx.createRadialGradient(300, 120, 20, 300, 190, 360);
+      sky.addColorStop(0, '#1a2f52');
+      sky.addColorStop(0.5, '#091428');
+      sky.addColorStop(1, '#02050c');
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, 600, 380);
+
+      // Yıldızlar
+      for (let i = 0; i < 90; i++) {
+        const x = (i * 73) % 600;
+        const y = (i * 41) % 240;
+        ctx.fillStyle = i % 3 === 0 ? '#ffd166' : '#ffffff';
+        ctx.globalAlpha = 0.4 + (i % 5) * 0.12;
+        ctx.beginPath(); ctx.arc(x, y, (i % 2) + 0.8, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.globalAlpha = 1.0;
+
+      // Altın Dolunay & Göktürk Halesi
+      const moonG = ctx.createRadialGradient(300, 125, 10, 300, 125, 95);
+      moonG.addColorStop(0, 'rgba(255, 225, 130, 0.95)');
+      moonG.addColorStop(0.55, 'rgba(255, 183, 3, 0.35)');
+      moonG.addColorStop(1, 'rgba(0, 229, 255, 0)');
+      ctx.fillStyle = moonG;
+      ctx.beginPath(); ctx.arc(300, 125, 95, 0, Math.PI * 2); ctx.fill();
+
+      ctx.fillStyle = '#ffe89e';
+      ctx.shadowColor = '#ffd166'; ctx.shadowBlur = 25;
+      ctx.beginPath(); ctx.arc(300, 125, 48, 0, Math.PI * 2); ctx.fill();
+      ctx.shadowBlur = 0;
+
+      // Uzak Bozkır Dağları
+      ctx.fillStyle = '#071120';
+      ctx.beginPath();
+      ctx.moveTo(0, 310); ctx.lineTo(110, 220); ctx.lineTo(220, 275);
+      ctx.lineTo(350, 195); ctx.lineTo(480, 265); ctx.lineTo(600, 210);
+      ctx.lineTo(600, 380); ctx.lineTo(0, 380); ctx.closePath(); ctx.fill();
+
+      // Ön Kaya Zirvesi
+      ctx.fillStyle = '#0c1c33';
+      ctx.strokeStyle = '#00e5ff'; ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(170, 380); ctx.lineTo(265, 255); ctx.lineTo(345, 265); ctx.lineTo(420, 380);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+
+      // Ay'a Uluyan Altın Bozkurt Silüeti & Işık Konturu
+      ctx.save();
+      ctx.translate(295, 258);
+      ctx.fillStyle = '#122642';
+      ctx.strokeStyle = '#ffd166';
+      ctx.lineWidth = 2.8;
+      ctx.shadowColor = '#ffb703'; ctx.shadowBlur = 18;
+      ctx.beginPath();
+      ctx.moveTo(-28, 2);        // Arka ayak
+      ctx.lineTo(-38, -28);      // Kuyruk
+      ctx.lineTo(-22, -35);      // Sırt
+      ctx.lineTo(-8, -72);       // Göğüs/Boyun
+      ctx.lineTo(-14, -95);      // Kulak
+      ctx.lineTo(-4, -88);
+      ctx.lineTo(14, -108);      // Yukarı uluyan burun
+      ctx.lineTo(18, -96);       // Alt çene
+      ctx.lineTo(10, -70);       // Ön boyun
+      ctx.lineTo(18, -32);       // Ön göğüs
+      ctx.lineTo(16, 4);         // Ön ayak
+      ctx.lineTo(4, 4);
+      ctx.lineTo(2, -22);
+      ctx.lineTo(-14, -18);
+      ctx.lineTo(-18, 2);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    }
+    drawSteppeWolf();
+  </script>
+</body>
+</html>

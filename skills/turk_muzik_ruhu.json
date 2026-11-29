@@ -1,0 +1,20 @@
+{
+  "id": "skill-turk-muzik-ruhu",
+  "name": "Ozanlar ve Anadolu Müzik Ruhu",
+  "author": "Umay Cultural Core",
+  "version": "1.0.0",
+  "enabled": true,
+  "description": "Neşet Ertaş, Barış Manço, Aşık Veysel ve kadim türkülerimizin ruhunu hatırlatır, müzik sohbeti açar.",
+  "triggers": [
+    "türkü öner",
+    "bana bir türkü söyle",
+    "ozanlarımızdan anlat",
+    "neşet ertaş",
+    "aşık veysel",
+    "barış manço",
+    "türkü dinleyelim",
+    "bağlama ezgisi"
+  ],
+  "action_type": "reply",
+  "response_template": "Bozkırın tezenesi Neşet Ertaş ne güzel demiş: 'Gönülden gönüle bir yol vardır, görülmez.' Aşık Veysel'in uzun ince yolunda, Barış Manço'nun sevgisinde bu toprakların saf ruhu saklıdır. İstersen sana hemen derin bir türkü veya dinlendirici bir bağlama ezgisi açabilirim."
+}

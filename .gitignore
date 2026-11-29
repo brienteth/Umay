@@ -1,0 +1,32 @@
+# Kişisel ve Canlı Veriler (Gizlilik ve Güvenlik)
+.env
+data/umay_brain.json
+data/email_config.json
+data/owner_voiceprint.json
+data/state.json
+data/tts_cache/
+tts_cache/
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+
+# macOS & Sistem
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+Thumbs.db
+
+# Derlenmiş Yerel İkilikler (native/*.swift kaynak kodundan derlenir)
+native/umay_hud_window
+native/umay_vision_cli
+native/umay_acoustic_sentinel
+*.app/
