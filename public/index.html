@@ -543,7 +543,7 @@
       const r=await fetch(SCADA_CLOUD+'/api/pico/devices?email='+encodeURIComponent(email)+'&key='+encodeURIComponent(key));
       const d=await r.json();
       if(!d.ok){document.getElementById('sc-st').innerText='⚠️ '+(d.error||'Yetkisiz');return;}
-      document.getElementById('sc-devs').innerHTML=(d.devices||[]).map(v=>`<div style="background:#091020;border:1px solid #1e2d48;border-radius:8px;padding:8px;margin-bottom:6px"><div><strong>${v.company_name}</strong> (${v.online?'🟢':'🟡'})</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:6px">${v.relay_labels.map((l,i)=>{const on=!!v.valves[i];const c=i===3?(on?'pompayı kapat':'pompayı aç'):(on?'vana '+(i+1)+' kapat':'vana '+(i+1)+' aç');return `<button onclick="sendScadaCmd('${v.uid}','${c}')" style="padding:6px;border:none;border-radius:6px;background:${on?'#16a34a':'#1e293b'};color:#fff;font-size:11px;cursor:pointer">${l}</button>`;}).join('')}</div></div>`).join('')||'Cihaz bulunamadı.';
+      document.getElementById('sc-devs').innerHTML=(d.devices||[]).map(v=>`<div style="background:#091020;border:1px solid #1e2d48;border-radius:8px;padding:8px;margin-bottom:6px"><div><strong>${v.company_name}</strong> (${v.online?'🟢':'🟡'})</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:6px">${v.relay_labels.map((l,i)=>{const on=!!v.valves[i];const c=l.toLowerCase()+' '+(on?'kapat':'aç');return `<button onclick="sendScadaCmd('${v.uid}','${c.replace(/'/g,"")}')" style="padding:6px;border:none;border-radius:6px;background:${on?'#16a34a':'#1e293b'};color:#fff;font-size:11px;cursor:pointer">${l}</button>`;}).join('')}</div></div>`).join('')||'Cihaz bulunamadı.';
     }
   </script>
 </body>
