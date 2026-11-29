@@ -1,123 +1,113 @@
 # Umay: Sovereign AI & Akıllı Hane Asistanı
 
-Umay, bireysel veri gizliliğini, yerel denetimi ve hane yönetimini odağına alan açık kaynaklı bir egemen yapay zeka asistanıdır.
+Umay; bireysel veri gizliliğini, yerel denetimi ve hane yönetimini odağına alan açık kaynaklı bir egemen yapay zeka asistanıdır.
+
+[![Android APK İndir](https://img.shields.io/badge/İndir-Android_Mobil_%26_Tablet_APK-brightgreen?style=for-the-badge&logo=android)](https://github.com/brienteth/Umay/releases/download/v1.0.0/Umay-Sovereign-Mobile.apk)
+[![Lisans](https://img.shields.io/badge/Lisans-MIT-blue.svg?style=for-the-badge)](LICENSE)
+[![Python](https://img.shields.io/badge/Python-3.9+-yellow.svg?style=for-the-badge&logo=python)](https://python.org)
 
 ---
 
-## 🌟 Temel Özellikler
+## ⚡ Neden Umay? (En Kolay Kurulum)
 
-- **Akıllı Ev ve TV Yönetimi**: Tablet ve telefon üzerinden yerel ağdaki televizyonları (açma, kapatma, ses kontrolü, kanal değiştirme) ve akıllı ev aletlerini (klima, ışıklar, vanalar) yönetebilme.
-- **Modüler Beceri (Skill) Mimarisi**: Python koduna dokunmadan `skills/*.json` dosyaları ekleyerek topluluk tarafından sıfır kodla genişletilebilen beceri sistemi.
-- **Duygusal Durum & Deneyim Motoru**: Görev sonuçlarından ve kullanıcı geri bildirimlerinden dersler çıkaran, içsel güven ve merak durumunu dinamik güncelleyen tecrübe sistemi.
-- **Yerel ve Doğal Türkçe**: Akıcı İstanbul Türkçesi ses motoru, zamana duyarlı yerli selamlaşma ve kültürel bilgelik katmanı.
-- **Çoklu Cihaz Desteği**: Android tablet/mobil uygulaması, web arayüzü ve macOS için isteğe bağlı yerel HUD penceresi.
+Geleneksel açık kaynaklı JARVIS türevi asistanlar; onlarca karmaşık Docker konteyneri, sayısız API anahtarı ve terminal ayarı gerektirdiği için kurulumu zordur. 
 
----
-
-## 📋 Sistem Gereksinimleri
-
-- **İşletim Sistemi**: macOS, Linux veya Windows (WSL önerilir)
-- **Python**: Python 3.9 veya daha yeni bir sürüm
-- **Opsiyonel (Tam Çevrimdışı Çalışma İçin)**: [Ollama](https://ollama.ai) (`qwen2.5:3b` veya `deepseek-r1:1.5b`)
-- **Mobil/Tablet**: Android 8.0 ve üzeri
+**Umay'da karmaşık kuruluma son verildi:**
+Tek bir tıkla veya tek bir komutla sanal ortamını kendi kurar, paketleri otomatik yükler ve hazır hale gelir!
 
 ---
 
-## 🛠️ Adım Adım Kurulum Rehberi (Masaüstü / Sunucu)
+## 🚀 1 Dakikada Tek Tıkla Kurulum
 
-### 1. Depoyu Klonlayın
+### macOS veya Linux:
+Depoyu indirdikten sonra terminalde tek komut çalıştırmanız (veya `baslat.sh` dosyasına çift tıklamanız) yeterlidir:
 ```bash
 git clone https://github.com/brienteth/Umay.git
 cd Umay
+./baslat.sh
 ```
+*(Bu betik Python sanal ortamını oluşturur, paketleri sessizce kurar ve sunucuyu başlatır).*
 
-### 2. Sanal Ortam Oluşturun ve Bağımlılıkları Yükleyin
-```bash
-# Sanal ortam oluşturma
-python3 -m venv venv
-
-# Sanal ortamı etkinleştirme
-# macOS / Linux:
-source venv/bin/activate
-# Windows:
-venv\Scripts\activate
-
-# Bağımlılıkları yükleme
-pip install -r requirements.txt
-```
-
-### 3. Yapılandırma Dosyasını Hazırlayın
-```bash
-cp .env.example .env
-```
-İsteğe bağlı olarak `.env` dosyasını bir metin düzenleyiciyle açıp port veya cüzdan ayarlarınızı özelleştirebilirsiniz.
-
-### 4. Umay Sunucusunu Başlatın
-```bash
-python3 umay_server.py
-```
-Sunucu başarıyla başladığında terminalde şu çıktıyı göreceksiniz:
-```text
-===========================================================================
-   UMAY — KUSURSUZ TÜRKÇE & SIFIR-HALÜSİNASYON MOTORU AKTİF
-   Sunucu adresi: http://0.0.0.0:8999
-===========================================================================
-```
+### Windows:
+Depoyu indirin ve klasörün içindeki **`baslat.bat`** dosyasına çift tıklayın! Her şeyi otomatik olarak başlatacaktır.
 
 ---
 
-## 📱 Mobil ve Tablet Kurulumu & Eşleştirme
+## 📲 Mobil ve Tablet APK İndirme
 
-1. **APK İndirme**: [GitHub Releases](https://github.com/brienteth/Umay/releases/tag/v1.0.0) sayfasından `Umay-Sovereign-Mobile.apk` dosyasını telefonunuza veya tabletinize indirin ve kurun.
-2. **Aynı Ağa Bağlanma**: Cihazınızın Umay sunucusuyla aynı Wi-Fi ağında (veya Tailscale VPN ağında) olduğundan emin olun.
-3. **Eşleştirme**:
-   - Bilgisayarınızın yerel IP adresini (ör. `192.168.1.50`) ve ekranda görünen eşleşme kodunu uygulamaya girin.
-   - Eşleşme tamamlandığında tablet ekranınızda gerçek zamanlı akıllı ev cihaz kartları ve sesli asistan arayüzü belirecektir.
+Hazır Android uygulamasını iki şekilde edinebilirsiniz:
+* **Doğrudan İndirme:** [Umay-Sovereign-Mobile.apk (v1.0.0)](https://github.com/brienteth/Umay/releases/download/v1.0.0/Umay-Sovereign-Mobile.apk)
+* **GitHub Deposu İçinden:** [apk/Umay-Sovereign-Mobile.apk](apk/Umay-Sovereign-Mobile.apk)
 
 ---
 
-## 📺 Akıllı TV ve Ev Aletleri Kullanımı
+## 📱 Mobil ve Tablet Detaylı Kullanım Kılavuzu
 
-Umay ev ağınızdaki cihazları otomatik tanır:
-- *"tv sesini aç"* / *"tv sesini kıs"*: Televizyonun sesini ayarlar ve tablette canlı kartı günceller.
-- *"televizyonu kapat"*: Televizyona bekleme modu (Standby) sinyali gönderir.
-- *"televizyonu sessize al"*: Sesi tamamen kapatır.
-- *"klimayı aç"* / *"salon ışıklarını kapat"*: Akıllı ev aletlerini kontrol eder.
+Umay mobil ve tablet uygulaması, evinizdeki bilgisayarla kablosuz olarak konuşan ve ev aletlerinizi elinizin altına getiren canlı bir kontrol panelidir.
 
-> **İpucu (Philips TV)**: Yerel ağdan doğrudan kontrol için TV ayarlarından **Kablosuz ve Ağlar > Ağ Kontrolü (JointSpace)** özelliğini açık tutmanız önerilir.
+### 1. Kurulum ve Eşleştirme (İlk Açılış)
+1. İndirdiğiniz `.apk` dosyasını Android telefon veya tabletinize yükleyin *(İstenirse "Bilinmeyen kaynaklara izin ver" seçeneğini onaylayın)*.
+2. Bilgisayarınız ve tabletiniz aynı ev Wi-Fi ağında olsun.
+3. Uygulamayı açın:
+   * **Sunucu IP Adresi:** Bilgisayarınızda `baslat.sh` çalışırken ekranda beliren yerel IP adresini (örnek: `192.168.1.45`) yazın.
+   * **Eşleşme Kodu:** `UMAY-2026` yazın.
+   * **Bağlan** düğmesine dokunun.
+4. Umay sesli olarak *"Hoş geldin, eşleşme başarılı"* diyecek ve tablet arayüzünüz aktifleşecektir.
+
+> **💡 Ev Dışından Bağlantı İpucu**: Ev dışındayken de tabletinizden Umay'a erişmek için ücretsiz [Tailscale](https://tailscale.com) kurup bilgisayarınızın Tailscale IP'sini mobil uygulamaya yazabilirsiniz. Dünyanın her yerinden evinizle güvenle konuşabilirsiniz.
 
 ---
 
-## 🧩 Kod Yazmadan Yeni Bir Beceri Eklemek
+### 2. Mobilden Neler Yapabilirsiniz?
 
-`skills/` dizinine bir `.json` dosyası bırakarak Umay'a anında yeni bir yetenek kazandırabilirsiniz:
+#### 🎙️ Sesli Sohbet ve Canlı Asistan
+* Ekrandaki mikrofon simgesine basılı tutarak veya dokunarak doğal Türkçe ile konuşun.
+* Umay, robotik olmayan akıcı İstanbul Türkçesi ile anında yanıt verir.
+
+#### 📺 Televizyon ve Ev Aletleri Yönetimi
+Tabletinizden doğrudan evinizdeki cihazları yönetebilirsiniz:
+* **"TV sesini aç"** $\rightarrow$ Televizyonun sesini yükseltir ve ekranda ses kartını günceller.
+* **"TV sesini kıs"** $\rightarrow$ Sesi kısar.
+* **"Televizyonu kapat"** $\rightarrow$ Televizyonu bekleme moduna alır (Standby).
+* **"Sessize al"** veya **"Kanal değiştir"** komutları doğrudan çalışır.
+* **"Salon ışıklarını kapat"**, **"Klimayı çalıştır"**, **"Su vanasını kontrol et"** komutlarıyla akıllı ev röleleri ekrandan takip edilir.
+
+#### 📰 Canlı Günün Haberleri ve İçerik Özetleri
+* **"Günün öne çıkan haberleri"** dediğinizde; kuru başlıklar yerine her haberin ne olduğunu anlatan **1-2 cümlelik içerik özetlerini** tablette listeler ve seslendirir.
+* Brifingin altında canlı **BIST 100, Dolar, Euro, Gram Altın ve Bitcoin** kurları eşzamanlı olarak gösterilir.
+
+#### 👁️ Kamera Vizyonu (Görsel Zeka)
+* Ekrandaki kamera ikonuna basarak cihaz kameranızı açabilirsiniz.
+* Masanızdaki bir belgeyi, karşınızdaki bir nesneyi Umay'a gösterip *"Bu nedir?", "Önümde ne görüyorsun?"* diye sorabilirsiniz.
+
+#### ☕ Kültürel Modüller ve Bilgelik
+* **"Kahve molası verelim"** $\rightarrow$ Kırk yıl hatırı hatırlatan dinlendirici mola rehberliği.
+* **"Moralim bozuk bana bir öğüt ver"** $\rightarrow$ Yunus Emre, Aşık Veysel ve Anadolu bilgeliği.
+* **"Türkü öner"** $\rightarrow$ Neşet Ertaş ve ozanlarımızdan ezgiler ve hikayeler.
+
+---
+
+## 🧩 Topluluk İçin: Kod Yazmadan Yeni Beceri Ekleme
+
+`skills/` dizinine bir `.json` dosyası ekleyerek Umay'a anında yeni bir yetenek kazandırabilirsiniz:
 
 ```json
 {
-  "id": "skill-ornek-selam",
-  "name": "Özel Karşılama",
-  "author": "Topluluk",
+  "id": "skill-ornek-gorev",
+  "name": "Örnek Beceri",
+  "author": "Geliştirici Adı",
   "version": "1.0.0",
   "enabled": true,
-  "description": "Kullanıcıya özel karşılama sunar.",
-  "triggers": ["selam ver", "merhaba de"],
+  "description": "Becerinin tanımı",
+  "triggers": ["örnek komut", "test et"],
   "action_type": "reply",
-  "response_template": "Merhaba! Umay sistemi senin için hazır ve dinlemede."
+  "response_template": "İstediğiniz komut başarıyla tamamlandı!"
 }
 ```
 Ayrıntılar için [CONTRIBUTING.md](CONTRIBUTING.md) dosyasını inceleyebilirsiniz.
 
 ---
 
-## 🍎 macOS Yerel Bileşenleri (Opsiyonel)
-
-macOS üzerinde Metal hızlandırmalı yüzen HUD penceresi ve kamera vizyonu için yerel ikilikleri derleyebilirsiniz:
-```bash
-sh native/build_native.sh
-```
-
----
-
 ## 📄 Lisans
 
-Bu proje açık kaynaklıdır ve MIT Lisansı kapsamında sunulmaktadır.
+Bu proje açık kaynaklıdır ve [MIT Lisansı](LICENSE) kapsamında sunulmaktadır.
