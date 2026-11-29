@@ -487,5 +487,64 @@
     pollUmayState();
     setInterval(pollUmayState, 800);
   </script>
+
+  <!-- UMAY Ev Aletleri + Endüstriyel SCADA Kontrol Merkezi -->
+  <button id="umay-ctrl-btn" onclick="toggleUmayCtrl()" style="position:fixed;top:16px;right:16px;z-index:9999;background:rgba(14,22,40,.92);color:#38bdf8;border:1px solid #38bdf8;border-radius:999px;padding:9px 15px;font-weight:700;font-size:13px;cursor:pointer;backdrop-filter:blur(8px)">🎛️ Ev &amp; Endüstri</button>
+  <div id="umay-ctrl-drawer" style="display:none;position:fixed;top:64px;right:16px;width:min(380px,92vw);max-height:82vh;overflow-y:auto;z-index:9999;background:#0e1628;color:#e2e8f0;border:1px solid #22304a;border-radius:16px;padding:14px;box-shadow:0 20px 50px rgba(0,0,0,.6);font-family:system-ui,sans-serif">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <strong style="font-size:15px">🎛️ Umay Kontrol Tercihleri</strong>
+      <button onclick="toggleUmayCtrl()" style="background:none;border:none;color:#94a3b8;font-size:16px;cursor:pointer">✕</button>
+    </div>
+    <div style="display:flex;gap:6px;margin-bottom:12px">
+      <button onclick="setUmayMode('HOME')" id="m-home" style="flex:1;padding:7px;border-radius:8px;border:1px solid #26354f;background:#162238;color:#fff;font-size:12px;cursor:pointer">🏠 Ev</button>
+      <button onclick="setUmayMode('IND')" id="m-ind" style="flex:1;padding:7px;border-radius:8px;border:1px solid #26354f;background:#162238;color:#fff;font-size:12px;cursor:pointer">🏭 Endüstri</button>
+      <button onclick="setUmayMode('BOTH')" id="m-both" style="flex:1;padding:7px;border-radius:8px;border:1px solid #38bdf8;background:#0284c7;color:#fff;font-size:12px;cursor:pointer">⚡ Tümü</button>
+    </div>
+    <div id="sec-home" style="margin-bottom:12px">
+      <div style="font-size:12px;color:#38bdf8;font-weight:700;margin-bottom:6px">🏠 Ev Aletleri &amp; TV</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+        <button onclick="sendPhraseToUmay('televizyonu aç veya kapat')" style="padding:8px;border-radius:8px;border:none;background:#1a2942;color:#fff;font-size:12px;cursor:pointer">📺 TV Aç / Kapat</button>
+        <button onclick="sendPhraseToUmay('tv sesini aç')" style="padding:8px;border-radius:8px;border:none;background:#1a2942;color:#fff;font-size:12px;cursor:pointer">🔊 TV Ses +</button>
+        <button onclick="sendPhraseToUmay('tv sesini kıs')" style="padding:8px;border-radius:8px;border:none;background:#1a2942;color:#fff;font-size:12px;cursor:pointer">🔉 TV Ses -</button>
+        <button onclick="sendPhraseToUmay('klimayı aç')" style="padding:8px;border-radius:8px;border:none;background:#1a2942;color:#fff;font-size:12px;cursor:pointer">❄️ Klima Aç</button>
+      </div>
+    </div>
+    <div id="sec-ind">
+      <div style="font-size:12px;color:#4ade80;font-weight:700;margin-bottom:6px">🏭 Endüstriyel SCADA (scada.mycai.pro)</div>
+      <input id="sc-em" type="email" placeholder="Eşleştirilen E-posta" style="width:100%;box-sizing:border-box;background:#070c17;border:1px solid #22304a;border-radius:8px;padding:8px;color:#fff;margin-bottom:6px;font-size:12px">
+      <input id="sc-ky" type="password" placeholder="12 Haneli Cihaz Şifresi" style="width:100%;box-sizing:border-box;background:#070c17;border:1px solid #22304a;border-radius:8px;padding:8px;color:#fff;margin-bottom:6px;font-size:12px">
+      <button onclick="loadScadaDevs()" style="width:100%;padding:9px;border-radius:8px;border:none;background:#0284c7;color:#fff;font-weight:700;font-size:12px;cursor:pointer;margin-bottom:8px">🔐 Cihazları Getir</button>
+      <div id="sc-devs" style="font-size:12px"></div>
+    </div>
+    <div id="sc-st" style="font-size:11px;color:#38bdf8;margin-top:8px;font-family:monospace"></div>
+  </div>
+  <script>
+    const SCADA_CLOUD = 'https://scada.mycai.pro';
+    let umayMode = localStorage.getItem('umay_mode') || 'BOTH';
+    document.getElementById('sc-em').value = localStorage.getItem('umay_sc_em') || '';
+    document.getElementById('sc-ky').value = localStorage.getItem('umay_sc_ky') || '';
+    function toggleUmayCtrl(){const d=document.getElementById('umay-ctrl-drawer');d.style.display=d.style.display==='none'?'block':'none';}
+    function setUmayMode(m){
+      umayMode=m;localStorage.setItem('umay_mode',m);
+      document.getElementById('sec-home').style.display=(m==='HOME'||m==='BOTH')?'block':'none';
+      document.getElementById('sec-ind').style.display=(m==='IND'||m==='BOTH')?'block':'none';
+      ['home','ind','both'].forEach(k=>{const b=document.getElementById('m-'+k);b.style.background=(m.toLowerCase()===k)?'#0284c7':'#162238';});
+    }
+    setUmayMode(umayMode);
+    async function sendScadaCmd(uid,cmd){
+      const email=document.getElementById('sc-em').value.trim(), key=document.getElementById('sc-ky').value.trim();
+      const r=await fetch(SCADA_CLOUD+'/api/pico/command',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({uid,email,key,cmd})});
+      const d=await r.json();
+      document.getElementById('sc-st').innerText=d.ok?'✅ İletildi: '+cmd:'❌ '+(d.error||'Hata');
+    }
+    async function loadScadaDevs(){
+      const email=document.getElementById('sc-em').value.trim().toLowerCase(), key=document.getElementById('sc-ky').value.trim();
+      localStorage.setItem('umay_sc_em',email);localStorage.setItem('umay_sc_ky',key);
+      const r=await fetch(SCADA_CLOUD+'/api/pico/devices?email='+encodeURIComponent(email)+'&key='+encodeURIComponent(key));
+      const d=await r.json();
+      if(!d.ok){document.getElementById('sc-st').innerText='⚠️ '+(d.error||'Yetkisiz');return;}
+      document.getElementById('sc-devs').innerHTML=(d.devices||[]).map(v=>`<div style="background:#091020;border:1px solid #1e2d48;border-radius:8px;padding:8px;margin-bottom:6px"><div><strong>${v.company_name}</strong> (${v.online?'🟢':'🟡'})</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:6px">${v.relay_labels.map((l,i)=>{const on=!!v.valves[i];const c=i===3?(on?'pompayı kapat':'pompayı aç'):(on?'vana '+(i+1)+' kapat':'vana '+(i+1)+' aç');return `<button onclick="sendScadaCmd('${v.uid}','${c}')" style="padding:6px;border:none;border-radius:6px;background:${on?'#16a34a':'#1e293b'};color:#fff;font-size:11px;cursor:pointer">${l}</button>`;}).join('')}</div></div>`).join('')||'Cihaz bulunamadı.';
+    }
+  </script>
 </body>
 </html>
