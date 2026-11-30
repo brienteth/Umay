@@ -39,6 +39,7 @@ import time
 import math
 import asyncio
 import hashlib
+import shutil
 import subprocess
 import threading
 import http.server

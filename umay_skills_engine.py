@@ -1377,7 +1377,7 @@ class AutonomousMacAgent:
                     return f"Apple Notlar uygulamasına yazamadım ({err_note}). Bunu yapabilmem için Sistem Ayarları > Gizlilik ve Güvenlik > Otomasyon altından Notes iznini açman gerekiyor."
 
         if any(k in low for k in ["ekran görüntüsü", "ss al", "screenshot"]):
-            fname = fos.path.expanduser("~/Desktop/Umay_Ekran_{datetime.now().strftime('%H%M%S')}.png"
+            fname = os.path.expanduser(f"~/Desktop/Umay_Ekran_{datetime.now().strftime('%H%M%S')}.png")
             subprocess.Popen(["screencapture", "-x", fname])
             return "Ekran görüntüsünü alıp masaüstüne kaydettim."
 
